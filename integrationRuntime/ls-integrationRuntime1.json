@@ -1,0 +1,6 @@
+{
+	"name": "ls-integrationRuntime1",
+	"properties": {
+		"type": "SelfHosted"
+	}
+}
