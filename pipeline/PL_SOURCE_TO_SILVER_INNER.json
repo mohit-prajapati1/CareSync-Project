@@ -113,7 +113,14 @@
 				"outputs": [
 					{
 						"referenceName": "ds_DelimitedText1_sink",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"container": "landing",
+							"folder": {
+								"value": "@concat(\n    activity('Read all detals of tabless').output.firstRow.source_system,\n    '/',\n    activity('Read all detals of tabless').output.firstRow.source_table_name,\n    '/',\n    variables('currenttimestamp')\n\n)",
+								"type": "Expression"
+							}
+						}
 					}
 				]
 			}
