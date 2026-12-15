@@ -1,0 +1,12 @@
+{
+	"name": "ds_SqlServerTable1",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Ls_SqlServer1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": []
+	}
+}
