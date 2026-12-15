@@ -1,0 +1,12 @@
+{
+	"name": "integrationRuntime1",
+	"properties": {
+		"type": "SelfHosted",
+		"typeProperties": {
+			"linkedInfo": {
+				"resourceId": "/subscriptions/d1b1101a-8c23-4ce0-9c3e-2a8e4bf89504/resourcegroups/rg_careSync/providers/Microsoft.DataFactory/factories/adf-CareSync-e2e/integrationruntimes/ls-integrationRuntime1",
+				"authorizationType": "Rbac"
+			}
+		}
+	}
+}
