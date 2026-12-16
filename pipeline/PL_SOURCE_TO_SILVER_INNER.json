@@ -155,7 +155,7 @@
 							"type": "Expression"
 						},
 						"table_name": {
-							"value": "@activity('Read all detals of tabless').output.firstRow.source_table_name",
+							"value": "@activity('Read all detals of tabless').output.firstRow.bronze_table_name",
 							"type": "Expression"
 						}
 					}
@@ -192,7 +192,7 @@
 							"type": "Expression"
 						},
 						"table_name": {
-							"value": "@activity('Read all detals of tabless').output.firstRow.source_table_name",
+							"value": "@activity('Read all detals of tabless').output.firstRow.silver_table_name",
 							"type": "Expression"
 						}
 					}
