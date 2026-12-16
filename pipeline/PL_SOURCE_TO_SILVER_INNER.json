@@ -51,20 +51,7 @@
 			{
 				"name": "Source to Landing Layer Ingestion",
 				"type": "Copy",
-				"dependsOn": [
-					{
-						"activity": "Read all detals of tabless",
-						"dependencyConditions": [
-							"Succeeded"
-						]
-					},
-					{
-						"activity": "Set variable for currenttimestamp",
-						"dependencyConditions": [
-							"Succeeded"
-						]
-					}
-				],
+				"dependsOn": [],
 				"policy": {
 					"timeout": "0.12:00:00",
 					"retry": 0,
@@ -237,6 +224,25 @@
 					],
 					"scriptBlockExecutionTimeout": "02:00:00"
 				}
+			},
+			{
+				"name": "If Condition to check Load Type",
+				"type": "IfCondition",
+				"dependsOn": [
+					{
+						"activity": "Read all detals of tabless",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "Set variable for currenttimestamp",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": []
 			}
 		],
 		"parameters": {
