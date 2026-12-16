@@ -206,6 +206,10 @@
 		"parameters": {
 			"table_id": {
 				"type": "int"
+			},
+			"adf_run_id": {
+				"type": "string",
+				"defaultValue": "R1"
 			}
 		},
 		"variables": {
