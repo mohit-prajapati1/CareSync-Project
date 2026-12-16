@@ -48,6 +48,7 @@
 						"value": "@activity('Read Source table list').output.value",
 						"type": "Expression"
 					},
+					"isSequential": false,
 					"activities": [
 						{
 							"name": "Source to Silver Ingest",
@@ -103,7 +104,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "insert into ctrl.audit_log (adf_run_id,table_id,stage,status,start_time)VALUES(@{pipeline().parameters.adf_run_id},@{item().table_id},'SOURCE_TO_SILVER','IN_PROGRESS',sysutcdatetime())\n",
+											"value": "insert into ctrl.audit_log (adf_run_id,table_id,stage,status,start_time)VALUES(@'{pipeline().parameters.adf_run_id}',@{item().table_id},'SOURCE_TO_SILVER','IN_PROGRESS',sysutcdatetime())\n",
 											"type": "Expression"
 										}
 									}
