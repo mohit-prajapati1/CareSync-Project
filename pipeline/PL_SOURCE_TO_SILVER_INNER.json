@@ -188,6 +188,14 @@
 						"table_name": {
 							"value": "@activity('Read all detals of tabless').output.firstRow.silver_table_name",
 							"type": "Expression"
+						},
+						"merge_key": {
+							"value": "@coalesce(activity('Read all detals of tabless').output.firstRow.merge_keys,'')",
+							"type": "Expression"
+						},
+						"load_type": {
+							"value": "@activity('Read all detals of tabless').output.firstRow.load_type",
+							"type": "Expression"
 						}
 					}
 				},
