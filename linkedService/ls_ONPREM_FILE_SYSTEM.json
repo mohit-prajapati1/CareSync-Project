@@ -6,8 +6,8 @@
 		"type": "FileServer",
 		"typeProperties": {
 			"host": "C:\\CareSync files",
-			"userId": "mohit-prajapati\\mohit",
-			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiI4OTZmM2IwOC04YWEyLTRlZmUtYjhjYi01YmFjNmE5ZjI4NzQiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+			"userId": "mohit-prajapati\\adf_file_user",
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiJkYTA0NzVmZC0wNWZkLTQ3MzgtYjAyMi1lOWNhYzM0YTQ0OTciLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
 		},
 		"connectVia": {
 			"referenceName": "selfhostedintegrationRuntime",
