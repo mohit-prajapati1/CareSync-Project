@@ -417,14 +417,9 @@
 											}
 										},
 										"sink": {
-											"type": "DelimitedTextSink",
+											"type": "BinarySink",
 											"storeSettings": {
 												"type": "AzureBlobFSWriteSettings"
-											},
-											"formatSettings": {
-												"type": "DelimitedTextWriteSettings",
-												"quoteAllText": true,
-												"fileExtension": ".txt"
 											}
 										},
 										"enableStaging": false
@@ -443,7 +438,7 @@
 									],
 									"outputs": [
 										{
-											"referenceName": "ds_on_prem_csv_sink",
+											"referenceName": "ds_on_prem_sink",
 											"type": "DatasetReference",
 											"parameters": {
 												"container": "landing",
