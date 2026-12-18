@@ -459,7 +459,7 @@
 											"referenceName": "ds_on_prem_sink",
 											"type": "DatasetReference",
 											"parameters": {
-												"container": "landing_layer",
+												"container": "landing",
 												"file": {
 													"value": "@concat(\n    activity('Read all detals of tabless').output.firstRow.source_system,\n    '/',\n    activity('Read all detals of tabless').output.firstRow.source_table_name,\n    '/',\n    variables('currenttimestamp')\n\n)",
 													"type": "Expression"
