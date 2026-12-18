@@ -432,7 +432,8 @@
 												"folder_name": {
 													"value": "@activity('Read all detals of tabless').output.firstRow.source_path",
 													"type": "Expression"
-												}
+												},
+												"Container": "landing"
 											}
 										}
 									],
