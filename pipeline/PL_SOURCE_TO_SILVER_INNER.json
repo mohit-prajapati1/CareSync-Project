@@ -402,34 +402,47 @@
 									"userProperties": [],
 									"typeProperties": {
 										"source": {
-											"type": "BinarySource",
+											"type": "DelimitedTextSource",
 											"storeSettings": {
 												"type": "FileServerReadSettings",
-												"recursive": false,
+												"recursive": true,
 												"modifiedDatetimeStart": {
 													"value": "@variables('watermark_value')",
 													"type": "Expression"
 												},
-												"deleteFilesAfterCompletion": false
+												"enablePartitionDiscovery": false
 											},
 											"formatSettings": {
-												"type": "BinaryReadSettings"
+												"type": "DelimitedTextReadSettings"
 											}
 										},
 										"sink": {
-											"type": "BinarySink",
+											"type": "DelimitedTextSink",
 											"storeSettings": {
 												"type": "AzureBlobFSWriteSettings"
+											},
+											"formatSettings": {
+												"type": "DelimitedTextWriteSettings",
+												"quoteAllText": true,
+												"fileExtension": ".txt"
 											}
 										},
-										"enableStaging": false
+										"enableStaging": false,
+										"translator": {
+											"type": "TabularTranslator",
+											"typeConversion": true,
+											"typeConversionSettings": {
+												"allowDataTruncation": true,
+												"treatBooleanAsNumber": false
+											}
+										}
 									},
 									"inputs": [
 										{
-											"referenceName": "ds_on_prem_binary_csv",
+											"referenceName": "ds_on_prem_csv",
 											"type": "DatasetReference",
 											"parameters": {
-												"folder_name": {
+												"folder": {
 													"value": "@activity('Read all detals of tabless').output.firstRow.source_path",
 													"type": "Expression"
 												}
@@ -442,7 +455,7 @@
 											"type": "DatasetReference",
 											"parameters": {
 												"container": "landing",
-												"file_name": {
+												"file": {
 													"value": "@concat(\n    activity('Read all detals of tabless').output.firstRow.source_system,\n    '/',\n    activity('Read all detals of tabless').output.firstRow.source_table_name,\n    '/',\n    variables('currenttimestamp')\n\n)",
 													"type": "Expression"
 												}
