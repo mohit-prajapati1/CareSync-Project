@@ -8,9 +8,6 @@
 		"parameters": {
 			"Folder_name": {
 				"type": "string"
-			},
-			"File_name": {
-				"type": "string"
 			}
 		},
 		"annotations": [],
@@ -18,10 +15,6 @@
 		"typeProperties": {
 			"location": {
 				"type": "FileServerLocation",
-				"fileName": {
-					"value": "@dataset().File_name",
-					"type": "Expression"
-				},
 				"folderPath": {
 					"value": "@dataset().Folder_name",
 					"type": "Expression"
