@@ -407,7 +407,7 @@
 												"type": "FileServerReadSettings",
 												"recursive": true,
 												"modifiedDatetimeStart": {
-													"value": "@variables('currenttimestamp')",
+													"value": "@variables('watermark_value')",
 													"type": "Expression"
 												},
 												"wildcardFolderPath": {
