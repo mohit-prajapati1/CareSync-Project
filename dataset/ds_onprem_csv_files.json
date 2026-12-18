@@ -1,0 +1,51 @@
+{
+	"name": "ds_onprem_csv_files",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_ONPREM_FILE_SYSTEM",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"p_folder": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "FileServerLocation",
+				"folderPath": {
+					"value": "@dataset().p_folder",
+					"type": "Expression"
+				}
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "insurance_provider_id",
+				"type": "String"
+			},
+			{
+				"name": "provider_name",
+				"type": "String"
+			},
+			{
+				"name": "provider_type",
+				"type": "String"
+			},
+			{
+				"name": "contact_email",
+				"type": "String"
+			},
+			{
+				"name": "coverage_region",
+				"type": "String"
+			}
+		]
+	}
+}
