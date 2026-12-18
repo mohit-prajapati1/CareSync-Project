@@ -410,6 +410,11 @@
 													"value": "@variables('watermark_value')",
 													"type": "Expression"
 												},
+												"wildcardFolderPath": {
+													"value": "@activity('Read all detals of tabless').output.firstRow.source_system",
+													"type": "Expression"
+												},
+												"wildcardFileName": "*",
 												"enablePartitionDiscovery": false
 											},
 											"formatSettings": {
