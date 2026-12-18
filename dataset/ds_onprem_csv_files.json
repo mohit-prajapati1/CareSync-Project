@@ -5,11 +5,6 @@
 			"referenceName": "ls_ONPREM_FILE_SYSTEM",
 			"type": "LinkedServiceReference"
 		},
-		"parameters": {
-			"p_folder": {
-				"type": "string"
-			}
-		},
 		"annotations": [],
 		"type": "DelimitedText",
 		"typeProperties": {

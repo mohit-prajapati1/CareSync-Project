@@ -405,11 +405,16 @@
 											"type": "DelimitedTextSource",
 											"storeSettings": {
 												"type": "FileServerReadSettings",
-												"recursive": false,
+												"recursive": true,
 												"modifiedDatetimeStart": {
-													"value": "@variables('watermark_value')",
+													"value": "@variables('currenttimestamp')",
 													"type": "Expression"
 												},
+												"wildcardFolderPath": {
+													"value": "@activity('Read all detals of tabless').output.firstRow.source_path",
+													"type": "Expression"
+												},
+												"wildcardFileName": "*.csv",
 												"enablePartitionDiscovery": false
 											},
 											"formatSettings": {
@@ -440,13 +445,7 @@
 									"inputs": [
 										{
 											"referenceName": "ds_onprem_csv_files",
-											"type": "DatasetReference",
-											"parameters": {
-												"p_folder": {
-													"value": "@activity('Read all detals of tabless').output.firstRow.source_path",
-													"type": "Expression"
-												}
-											}
+											"type": "DatasetReference"
 										}
 									],
 									"outputs": [
