@@ -312,6 +312,10 @@
 				],
 				"userProperties": [],
 				"typeProperties": {
+					"on": {
+						"value": "@activity('Read all detals of tabless').output.firstRow.source_system",
+						"type": "Expression"
+					},
 					"cases": [
 						{
 							"value": "SqlServer",
