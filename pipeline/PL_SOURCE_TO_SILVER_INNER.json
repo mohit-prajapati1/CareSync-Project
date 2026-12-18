@@ -414,7 +414,7 @@
 													"value": "@activity('Read all detals of tabless').output.firstRow.source_path",
 													"type": "Expression"
 												},
-												"wildcardFileName": "*",
+												"wildcardFileName": "*.csv",
 												"enablePartitionDiscovery": false
 											},
 											"formatSettings": {
