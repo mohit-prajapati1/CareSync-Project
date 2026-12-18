@@ -8,10 +8,6 @@
 		"parameters": {
 			"folder_name": {
 				"type": "string"
-			},
-			"Container": {
-				"type": "string",
-				"defaultValue": "landing"
 			}
 		},
 		"annotations": [],

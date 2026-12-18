@@ -417,9 +417,14 @@
 											}
 										},
 										"sink": {
-											"type": "BinarySink",
+											"type": "DelimitedTextSink",
 											"storeSettings": {
-												"type": "FileServerWriteSettings"
+												"type": "AzureBlobFSWriteSettings"
+											},
+											"formatSettings": {
+												"type": "DelimitedTextWriteSettings",
+												"quoteAllText": true,
+												"fileExtension": ".txt"
 											}
 										},
 										"enableStaging": false
@@ -432,21 +437,20 @@
 												"folder_name": {
 													"value": "@activity('Read all detals of tabless').output.firstRow.source_path",
 													"type": "Expression"
-												},
-												"Container": "landing"
+												}
 											}
 										}
 									],
 									"outputs": [
 										{
-											"referenceName": "ds_on_prem_binary_csv",
+											"referenceName": "ds_on_prem_csv_sink",
 											"type": "DatasetReference",
 											"parameters": {
-												"folder_name": {
+												"container": "landing",
+												"file_name": {
 													"value": "@concat(\n    activity('Read all detals of tabless').output.firstRow.source_system,\n    '/',\n    activity('Read all detals of tabless').output.firstRow.source_table_name,\n    '/',\n    variables('currenttimestamp')\n\n)",
 													"type": "Expression"
-												},
-												"Container": "landing"
+												}
 											}
 										}
 									]
