@@ -397,8 +397,54 @@
 									},
 									"userProperties": [],
 									"typeProperties": {
+										"source": {
+											"type": "BinarySource",
+											"storeSettings": {
+												"type": "FileServerReadSettings",
+												"recursive": false,
+												"modifiedDatetimeStart": {
+													"value": "@variables('watermark_value')",
+													"type": "Expression"
+												},
+												"deleteFilesAfterCompletion": false
+											},
+											"formatSettings": {
+												"type": "BinaryReadSettings"
+											}
+										},
+										"sink": {
+											"type": "BinarySink",
+											"storeSettings": {
+												"type": "FileServerWriteSettings"
+											}
+										},
 										"enableStaging": false
-									}
+									},
+									"inputs": [
+										{
+											"referenceName": "ds_on_prem_binary_csv",
+											"type": "DatasetReference",
+											"parameters": {
+												"folder_name": {
+													"value": "@activity('Read all detals of tabless').output.firstRow.source_path",
+													"type": "Expression"
+												}
+											}
+										}
+									],
+									"outputs": [
+										{
+											"referenceName": "ds_on_prem_binary_csv",
+											"type": "DatasetReference",
+											"parameters": {
+												"folder_name": {
+													"value": "@concat(\n    activity('Read all detals of tabless').output.firstRow.source_system,\n    '/',\n    activity('Read all detals of tabless').output.firstRow.source_table_name,\n    '/',\n    variables('currenttimestamp')\n\n)",
+													"type": "Expression"
+												},
+												"Container": "landing"
+											}
+										}
+									]
 								}
 							]
 						}
