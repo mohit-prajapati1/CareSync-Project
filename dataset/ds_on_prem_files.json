@@ -1,0 +1,37 @@
+{
+	"name": "ds_on_prem_files",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_ONPREM_FILE_SYSTEM",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"Folder_name": {
+				"type": "string"
+			},
+			"File_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "FileServerLocation",
+				"fileName": {
+					"value": "@dataset().File_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().Folder_name",
+					"type": "Expression"
+				}
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	}
+}

@@ -397,8 +397,25 @@
 									},
 									"userProperties": [],
 									"typeProperties": {
+										"source": {
+											"type": "DelimitedTextSource",
+											"storeSettings": {
+												"type": "FileServerReadSettings",
+												"recursive": true,
+												"enablePartitionDiscovery": false
+											},
+											"formatSettings": {
+												"type": "DelimitedTextReadSettings"
+											}
+										},
 										"enableStaging": false
-									}
+									},
+									"inputs": [
+										{
+											"referenceName": "ds_on_prem_files",
+											"type": "DatasetReference"
+										}
+									]
 								}
 							]
 						}
