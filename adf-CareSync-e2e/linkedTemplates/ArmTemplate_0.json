@@ -674,35 +674,6 @@
 										],
 										"scriptBlockExecutionTimeout": "02:00:00"
 									}
-								},
-								{
-									"name": "Update Watermark in ctrl table",
-									"type": "Script",
-									"dependsOn": [],
-									"policy": {
-										"timeout": "0.12:00:00",
-										"retry": 0,
-										"retryIntervalInSeconds": 30,
-										"secureOutput": false,
-										"secureInput": false
-									},
-									"userProperties": [],
-									"linkedServiceName": {
-										"referenceName": "ls_AzureSqlDatabase1",
-										"type": "LinkedServiceReference"
-									},
-									"typeProperties": {
-										"scripts": [
-											{
-												"type": "Query",
-												"text": {
-													"value": "update ctrl.table_config\nset watermark_value = SYSDATETIME()\nwhere table_id = '@{pipeline().parameters.table_id}'",
-													"type": "Expression"
-												}
-											}
-										],
-										"scriptBlockExecutionTimeout": "02:00:00"
-									}
 								}
 							]
 						}
