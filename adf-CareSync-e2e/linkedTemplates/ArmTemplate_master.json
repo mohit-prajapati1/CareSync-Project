@@ -1,0 +1,126 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "adf-CareSync-e2e"
+		},
+		"ls_ONPREM_FILE_SYSTEM_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'ls_ONPREM_FILE_SYSTEM'"
+		},
+		"Ls_SqlServer1_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "Mohit-Prajapati\\DEV"
+		},
+		"Ls_SqlServer1_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "CareSyncDB"
+		},
+		"Ls_SqlServer1_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "adf_user"
+		},
+		"ls_AzureDataLakeStorage1_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlscaresynce2e.dfs.core.windows.net/"
+		},
+		"ls_AzureDatabricks1_properties_typeProperties_existingClusterId": {
+			"type": "string",
+			"defaultValue": "1215-184224-0ej4n06y"
+		},
+		"ls_AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://kv-CareSynce2e.vault.azure.net/"
+		},
+		"ls_AzureSqlDatabase1_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "azuresqldb-metadata.database.windows.net"
+		},
+		"ls_AzureSqlDatabase1_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "CareSyncDB-Metadata"
+		},
+		"ls_AzureSqlDatabase1_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "CareSync"
+		},
+		"ls_ONPREM_FILE_SYSTEM_properties_typeProperties_host": {
+			"type": "string",
+			"defaultValue": "C:\\CareSync files"
+		},
+		"ls_ONPREM_FILE_SYSTEM_properties_typeProperties_userId": {
+			"type": "string",
+			"defaultValue": "mohit-prajapati\\adf_file_user"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "adf-CareSync-e2e_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"ls_ONPREM_FILE_SYSTEM_password": {
+						"value": "[parameters('ls_ONPREM_FILE_SYSTEM_password')]"
+					},
+					"ls_AzureDataLakeStorage1_properties_typeProperties_url": {
+						"value": "[parameters('ls_AzureDataLakeStorage1_properties_typeProperties_url')]"
+					},
+					"ls_AzureKeyVault1_properties_typeProperties_baseUrl": {
+						"value": "[parameters('ls_AzureKeyVault1_properties_typeProperties_baseUrl')]"
+					},
+					"Ls_SqlServer1_properties_typeProperties_server": {
+						"value": "[parameters('Ls_SqlServer1_properties_typeProperties_server')]"
+					},
+					"Ls_SqlServer1_properties_typeProperties_database": {
+						"value": "[parameters('Ls_SqlServer1_properties_typeProperties_database')]"
+					},
+					"Ls_SqlServer1_properties_typeProperties_userName": {
+						"value": "[parameters('Ls_SqlServer1_properties_typeProperties_userName')]"
+					},
+					"ls_AzureDatabricks1_properties_typeProperties_existingClusterId": {
+						"value": "[parameters('ls_AzureDatabricks1_properties_typeProperties_existingClusterId')]"
+					},
+					"ls_AzureSqlDatabase1_properties_typeProperties_server": {
+						"value": "[parameters('ls_AzureSqlDatabase1_properties_typeProperties_server')]"
+					},
+					"ls_AzureSqlDatabase1_properties_typeProperties_database": {
+						"value": "[parameters('ls_AzureSqlDatabase1_properties_typeProperties_database')]"
+					},
+					"ls_AzureSqlDatabase1_properties_typeProperties_userName": {
+						"value": "[parameters('ls_AzureSqlDatabase1_properties_typeProperties_userName')]"
+					},
+					"ls_ONPREM_FILE_SYSTEM_properties_typeProperties_host": {
+						"value": "[parameters('ls_ONPREM_FILE_SYSTEM_properties_typeProperties_host')]"
+					},
+					"ls_ONPREM_FILE_SYSTEM_properties_typeProperties_userId": {
+						"value": "[parameters('ls_ONPREM_FILE_SYSTEM_properties_typeProperties_userId')]"
+					}
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}

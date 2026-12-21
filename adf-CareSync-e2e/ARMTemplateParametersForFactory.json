@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-CareSync-e2e"
+		},
+		"ls_ONPREM_FILE_SYSTEM_password": {
+			"value": ""
+		},
+		"Ls_SqlServer1_properties_typeProperties_server": {
+			"value": "Mohit-Prajapati\\DEV"
+		},
+		"Ls_SqlServer1_properties_typeProperties_database": {
+			"value": "CareSyncDB"
+		},
+		"Ls_SqlServer1_properties_typeProperties_userName": {
+			"value": "adf_user"
+		},
+		"ls_AzureDataLakeStorage1_properties_typeProperties_url": {
+			"value": "https://adlscaresynce2e.dfs.core.windows.net/"
+		},
+		"ls_AzureDatabricks1_properties_typeProperties_existingClusterId": {
+			"value": "1215-184224-0ej4n06y"
+		},
+		"ls_AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"value": "https://kv-CareSynce2e.vault.azure.net/"
+		},
+		"ls_AzureSqlDatabase1_properties_typeProperties_server": {
+			"value": "azuresqldb-metadata.database.windows.net"
+		},
+		"ls_AzureSqlDatabase1_properties_typeProperties_database": {
+			"value": "CareSyncDB-Metadata"
+		},
+		"ls_AzureSqlDatabase1_properties_typeProperties_userName": {
+			"value": "CareSync"
+		},
+		"ls_ONPREM_FILE_SYSTEM_properties_typeProperties_host": {
+			"value": "C:\\CareSync files"
+		},
+		"ls_ONPREM_FILE_SYSTEM_properties_typeProperties_userId": {
+			"value": "mohit-prajapati\\adf_file_user"
+		}
+	}
+}
