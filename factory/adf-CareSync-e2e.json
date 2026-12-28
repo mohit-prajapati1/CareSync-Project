@@ -1,0 +1,12 @@
+{
+	"name": "adf-CareSync-e2e",
+	"properties": {
+		"globalParameters": {
+			"email_recepient": {
+				"type": "string",
+				"value": "mohitprajapati.one@gmail.com"
+			}
+		}
+	},
+	"location": "eastasia"
+}
