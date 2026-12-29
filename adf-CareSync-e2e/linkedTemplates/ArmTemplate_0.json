@@ -433,22 +433,137 @@
 						},
 						"userProperties": [],
 						"typeProperties": {
-							"variableName": "body_header",
+							"variableName": "body_footer",
 							"value": "For any support reach out to @mohitprajapati.one@gmail.com"
 						}
 					},
 					{
-						"name": "Email Subject line ",
+						"name": "Prepare subject line",
 						"type": "SetVariable",
-						"dependsOn": [],
+						"dependsOn": [
+							{
+								"activity": "check overall failed count",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
 						"policy": {
 							"secureOutput": false,
 							"secureInput": false
 						},
 						"userProperties": [],
 						"typeProperties": {
-							"variableName": "body_header",
-							"value": "For any support reach out to @mohitprajapati.one@gmail.com"
+							"variableName": "subject_line",
+							"value": {
+								"value": "@concat(\r\n    pipeline().globalParameters.env,\r\n    ' | ',\r\n    if(\r\n        greater(\r\n            int(activity('check overall failed count').output.firstRow.count),\r\n            0\r\n        ),\r\n        'FAILED',\r\n        'SUCCESS'\r\n    ),\r\n    ' | CARESYNC MASTER RUN'\r\n)",
+								"type": "Expression"
+							}
+						}
+					},
+					{
+						"name": "check overall failed count",
+						"type": "Lookup",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "AzureSqlSource",
+								"sqlReaderQuery": {
+									"value": "select COUNT(*)  as count from ctrl.audit_log\nwhere adf_run_id = '@{pipeline().parameters.adf_run_id}' and\nstatus != 'SUCCESS'",
+									"type": "Expression"
+								},
+								"queryTimeout": "02:00:00",
+								"partitionOption": "None"
+							},
+							"dataset": {
+								"referenceName": "ds_AzureSqlTable_metadata",
+								"type": "DatasetReference",
+								"parameters": {}
+							}
+						}
+					},
+					{
+						"name": "prepare logic body",
+						"type": "SetVariable",
+						"dependsOn": [
+							{
+								"activity": "Lookup_audit_status",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							},
+							{
+								"activity": "Prepare Email Header Body",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							},
+							{
+								"activity": "Prepare Email footer",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							},
+							{
+								"activity": "Prepare subject line",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"variableName": "logic body",
+							"value": {
+								"value": "{\n    \"subject\": \"@{variables('subject_line')}\",\n    \"email_recipients\": \"@{pipeline().globalParameters.email_recepient}\",\n    \"body_header\": \"@{variables('body_header')}\",\n    \"body_footer\": \"@{variables('body_footer')}\",\n    \"status_table\": @{activity('Lookup_audit_status').output.value}\n}",
+								"type": "Expression"
+							}
+						}
+					},
+					{
+						"name": "send email",
+						"type": "WebActivity",
+						"dependsOn": [
+							{
+								"activity": "prepare logic body",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"method": "POST",
+							"headers": {
+								"Content-Type": "application/json"
+							},
+							"url": {
+								"value": "@pipeline().globalParameters.logic_apps_url",
+								"type": "Expression"
+							},
+							"body": {
+								"value": "@variables('logic body')",
+								"type": "Expression"
+							}
 						}
 					}
 				],
@@ -466,6 +581,15 @@
 						"type": "String"
 					},
 					"body_header": {
+						"type": "String"
+					},
+					"subject_line": {
+						"type": "String"
+					},
+					"logic body": {
+						"type": "String"
+					},
+					"body_footer": {
 						"type": "String"
 					}
 				},
@@ -1498,6 +1622,35 @@
 								}
 							}
 						}
+					},
+					{
+						"name": "Send Email",
+						"type": "ExecutePipeline",
+						"dependsOn": [
+							{
+								"activity": "Silver_to_Gold",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"pipeline": {
+								"referenceName": "PL_SEND_EMAIL",
+								"type": "PipelineReference"
+							},
+							"waitOnCompletion": true,
+							"parameters": {
+								"adf_run_id": {
+									"value": "@pipeline().RunId",
+									"type": "Expression"
+								}
+							}
+						}
 					}
 				],
 				"policy": {
@@ -1507,7 +1660,8 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/pipelines/PL_SOURCE_TO_SILVER_MAIN')]",
-				"[concat(variables('factoryId'), '/pipelines/PL_SILVER_TO_GOLD')]"
+				"[concat(variables('factoryId'), '/pipelines/PL_SILVER_TO_GOLD')]",
+				"[concat(variables('factoryId'), '/pipelines/PL_SEND_EMAIL')]"
 			]
 		}
 	]
