@@ -62,7 +62,14 @@
 			{
 				"name": "Prepare subject line",
 				"type": "SetVariable",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "check overall failed count",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"policy": {
 					"secureOutput": false,
 					"secureInput": false
@@ -71,8 +78,36 @@
 				"typeProperties": {
 					"variableName": "subject_line",
 					"value": {
-						"value": "'@{}pipeline().globalParameters.env'| SUCCESS |CARESYNC MASTER RUN",
+						"value": "@{}pipeline().globalParameters.env| SUCCESS |CARESYNC MASTER RUN",
 						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "check overall failed count",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "select COUNT(*) from ctrl.audit_log\nwhere adf_run_id = '@{pipeline().parameters.adf_run_id}' and\nstatus != 'SUCCESS'",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "ds_AzureSqlTable_metadata",
+						"type": "DatasetReference"
 					}
 				}
 			}
