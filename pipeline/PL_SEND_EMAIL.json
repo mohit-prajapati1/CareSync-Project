@@ -175,7 +175,7 @@
 				"typeProperties": {
 					"method": "POST",
 					"headers": {
-						"content-Type": "application/json"
+						"Content-Type": "application/json"
 					},
 					"url": {
 						"value": "@pipeline().globalParameters.logic_apps_url",
