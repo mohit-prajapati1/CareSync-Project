@@ -58,6 +58,23 @@
 					"variableName": "body_header",
 					"value": "For any support reach out to @mohitprajapati.one@gmail.com"
 				}
+			},
+			{
+				"name": "Prepare subject line",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "subject_line",
+					"value": {
+						"value": "'@{}pipeline().globalParameters.env'| SUCCESS |CARESYNC MASTER RUN",
+						"type": "Expression"
+					}
+				}
 			}
 		],
 		"parameters": {
@@ -71,6 +88,9 @@
 				"type": "String"
 			},
 			"body_header": {
+				"type": "String"
+			},
+			"subject_line": {
 				"type": "String"
 			}
 		},
