@@ -99,7 +99,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "select COUNT(*) from ctrl.audit_log\nwhere adf_run_id = '@{pipeline().parameters.adf_run_id}' and\nstatus != 'SUCCESS'",
+							"value": "select COUNT(*)  as count from ctrl.audit_log\nwhere adf_run_id = '@{pipeline().parameters.adf_run_id}' and\nstatus != 'SUCCESS'",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
@@ -149,6 +149,40 @@
 					"variableName": "logic body",
 					"value": {
 						"value": "{\n    \"subject\": \"@{variables('subject_line')}\",\n    \"email_recipients\": \"@{variables('Email body')}\",\n    \"body_header\": \"@{variables('body_header')}\",\n    \"body_footer\": \"@{variables('body_footer')}\",\n    \"status_table\": @{activity('Lookup_audit_status').output.value}\n}",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "send email",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "prepare logic boday",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"headers": {
+						"content-Type": "application/json"
+					},
+					"url": {
+						"value": "@pipeline().globalParameters.logic_apps_url",
+						"type": "Expression"
+					},
+					"body": {
+						"value": "@variables('logic body')",
 						"type": "Expression"
 					}
 				}
