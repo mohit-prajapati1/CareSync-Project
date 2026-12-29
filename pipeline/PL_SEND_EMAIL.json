@@ -55,7 +55,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"variableName": "body_header",
+					"variableName": "body_footer",
 					"value": "For any support reach out to @mohitprajapati.one@gmail.com"
 				}
 			},
@@ -78,7 +78,7 @@
 				"typeProperties": {
 					"variableName": "subject_line",
 					"value": {
-						"value": "@{}pipeline().globalParameters.env| SUCCESS |CARESYNC MASTER RUN",
+						"value": "@concat(\r\n    pipeline().globalParameters.env,\r\n    ' | ',\r\n    if(\r\n        greater(\r\n            int(activity('check overall failed count').output.firstRow.count),\r\n            0\r\n        ),\r\n        'FAILED',\r\n        'SUCCESS'\r\n    ),\r\n    ' | CARESYNC MASTER RUN'\r\n)",
 						"type": "Expression"
 					}
 				}
@@ -110,6 +110,48 @@
 						"type": "DatasetReference"
 					}
 				}
+			},
+			{
+				"name": "prepare logic boday",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "Lookup_audit_status",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "Prepare Email Header Body",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "Prepare Email footer",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "Prepare subject line",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "logic body",
+					"value": {
+						"value": "{\n    \"subject\": \"@{variables('subject_line')}\",\n    \"email_recipients\": \"@{variables('Email body')}\",\n    \"body_header\": \"@{variables('body_header')}\",\n    \"body_footer\": \"@{variables('body_footer')}\",\n    \"status_table\": @{activity('Lookup_audit_status').output.value}\n}",
+						"type": "Expression"
+					}
+				}
 			}
 		],
 		"parameters": {
@@ -126,6 +168,12 @@
 				"type": "String"
 			},
 			"subject_line": {
+				"type": "String"
+			},
+			"logic body": {
+				"type": "String"
+			},
+			"body_footer": {
 				"type": "String"
 			}
 		},
