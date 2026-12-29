@@ -112,7 +112,7 @@
 				}
 			},
 			{
-				"name": "prepare logic boday",
+				"name": "prepare logic body",
 				"type": "SetVariable",
 				"dependsOn": [
 					{
@@ -148,7 +148,7 @@
 				"typeProperties": {
 					"variableName": "logic body",
 					"value": {
-						"value": "{\n    \"subject\": \"@{variables('subject_line')}\",\n    \"email_recipients\": \"@{variables('Email body')}\",\n    \"body_header\": \"@{variables('body_header')}\",\n    \"body_footer\": \"@{variables('body_footer')}\",\n    \"status_table\": @{activity('Lookup_audit_status').output.value}\n}",
+						"value": "{\n    \"subject\": \"@{variables('subject_line')}\",\n    \"email_recipients\": \"@{pipeline().globalParameters.email_recepient}\",\n    \"body_header\": \"@{variables('body_header')}\",\n    \"body_footer\": \"@{variables('body_footer')}\",\n    \"status_table\": @{activity('Lookup_audit_status').output.value}\n}",
 						"type": "Expression"
 					}
 				}
@@ -158,7 +158,7 @@
 				"type": "WebActivity",
 				"dependsOn": [
 					{
-						"activity": "prepare logic boday",
+						"activity": "prepare logic body",
 						"dependencyConditions": [
 							"Succeeded"
 						]
